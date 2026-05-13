@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borger Nut & Bolt — Industrial Hardware, Borger TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rust: #B84A1A;
+    --rust-dark: #7A2E09;
+    --rust-light: #E8C4A8;
+    --steel: #2C2C2A;
+    --steel-mid: #444441;
+    --steel-light: #888780;
+    --cream: #F5F2EC;
+    --off-white: #EAE7E0;
+    --yellow: #EF9F27;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--steel);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--steel);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--rust);
+  }
+
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-logo span { color: var(--yellow); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--off-white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--rust);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--rust-dark); color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--steel);
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: 
+      repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 40px 40px;
+  }
+
+  .hero-left {
+    padding: 6rem 4rem 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--rust);
+  }
+
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title .accent { color: var(--yellow); display: block; }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--steel-light);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: #fff;
+    padding: 14px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--rust-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 13px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+  }
+
+  .bolt-illustration {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--rust);
+    padding: 1.5rem 5rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    color: #fff;
+  }
+
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.85;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 5rem; }
+
+  .section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--rust);
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    color: var(--steel);
+  }
+
+  /* PRODUCTS */
+  .products { background: var(--off-white); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1.5px solid var(--steel-mid);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    border-right: 1.5px solid var(--steel-mid);
+    border-bottom: 1.5px solid var(--steel-mid);
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover { background: #fff; }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .product-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    color: var(--steel);
+  }
+
+  .product-desc {
+    font-size: 0.88rem;
+    color: var(--steel-light);
+    line-height: 1.6;
+  }
+
+  .product-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 3px 10px;
+    background: var(--rust-light);
+    color: var(--rust-dark);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 1px;
+  }
+
+  /* HYDRAULIC HOSES */
+  .hoses {
+    background: var(--steel);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 5rem;
+  }
+
+  .hoses-content .section-title { color: #fff; }
+
+  .hoses-features {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hoses-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .hoses-features li::before {
+    content: '—';
+    color: var(--yellow);
+    flex-shrink: 0;
+    font-weight: 700;
+    margin-top: 0.05em;
+  }
+
+  .hose-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* INFO SECTION */
+  .info {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    padding: 6rem 5rem;
+  }
+
+  .info-block h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+    color: var(--steel);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-block h3::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: var(--off-white);
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--off-white);
+    font-size: 0.9rem;
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--steel-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .info-value {
+    font-weight: 500;
+    color: var(--steel);
+    text-align: right;
+    max-width: 60%;
+  }
+
+  .info-value a {
+    color: var(--rust);
+    text-decoration: none;
+  }
+
+  .info-value a:hover { text-decoration: underline; }
+
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: #d4edda;
+    color: #1a5c2e;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+  }
+
+  .open-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1a8a3e;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* DELIVERY BANNER */
+  .delivery-banner {
+    background: var(--yellow);
+    padding: 1.5rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .delivery-banner p {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--steel);
+  }
+
+  .delivery-banner .tag {
+    background: var(--steel);
+    color: var(--yellow);
+    padding: 5px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 1px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--steel);
+    text-align: center;
+    padding: 6rem 5rem;
+  }
+
+  .cta-section .section-eyebrow { justify-content: center; }
+  .cta-section .section-eyebrow::before { display: none; }
+
+  .cta-section .section-title { color: #fff; }
+
+  .cta-desc {
+    color: var(--steel-light);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a18;
+    padding: 2rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-logo span { color: var(--yellow); }
+
+  .footer-mid {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--steel-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .footer-phone {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--rust-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeInUp 0.5s ease both; }
+  .hero-title { animation: fadeInUp 0.5s ease 0.1s both; }
+  .hero-desc { animation: fadeInUp 0.5s ease 0.2s both; }
+  .hero-buttons { animation: fadeInUp 0.5s ease 0.3s both; }
+  .bolt-illustration { animation: fadeInUp 0.6s ease 0.25s both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { padding: 2rem; }
+    .stats-bar, section, .hoses, .info, .delivery-banner, footer { padding: 3rem 1.5rem; }
+    .hoses, .info { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Borger <span>Nut & Bolt</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#hoses">Hydraulic Hoses</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="tel:8062736408" class="nav-cta">Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Borger, TX · Since Day One</div>
+    <h1 class="hero-title">
+      Industrial
+      <span class="accent">Hardware</span>
+      Done Right
+    </h1>
+    <p class="hero-desc">
+      Serving the Panhandle with Grade 5, Grade 8, stainless, metric, and specialty fasteners — plus custom hydraulic hose fabrication. Same-day delivery available.
+    </p>
+    <div class="hero-buttons">
+      <a href="tel:8062736408" class="btn-primary">Call (806) 273-6408</a>
+      <a href="#products" class="btn-outline">Our Products</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <svg class="bolt-illustration" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Large hex bolt center piece -->
+      <g opacity="0.9">
+        <polygon points="200,40 290,90 290,190 200,240 110,190 110,90" fill="none" stroke="#B84A1A" stroke-width="2.5"/>
+        <polygon points="200,60 275,103 275,177 200,220 125,177 125,103" fill="#2C2C2A" stroke="#888780" stroke-width="1"/>
+        <circle cx="200" cy="140" r="42" fill="none" stroke="#444441" stroke-width="8"/>
+        <circle cx="200" cy="140" r="28" fill="#1a1a18" stroke="#888780" stroke-width="2"/>
+        <!-- Hex socket lines -->
+        <line x1="200" y1="112" x2="200" y2="168" stroke="#888780" stroke-width="1.5" opacity="0.5"/>
+        <line x1="176" y1="126" x2="224" y2="154" stroke="#888780" stroke-width="1.5" opacity="0.5"/>
+        <line x1="224" y1="126" x2="176" y2="154" stroke="#888780" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- Bolt shaft going right -->
+      <g opacity="0.85">
+        <rect x="290" y="126" width="80" height="28" rx="1" fill="#444441" stroke="#888780" stroke-width="1"/>
+        <!-- Thread lines -->
+        <line x1="305" y1="126" x2="305" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+        <line x1="315" y1="126" x2="315" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+        <line x1="325" y1="126" x2="325" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+        <line x1="335" y1="126" x2="335" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+        <line x1="345" y1="126" x2="345" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+        <line x1="355" y1="126" x2="355" y2="154" stroke="#666" stroke-width="1" opacity="0.6"/>
+      </g>
+
+      <!-- Nut on shaft -->
+      <g opacity="0.8">
+        <rect x="358" y="120" width="26" height="40" rx="1" fill="#2C2C2A" stroke="#B84A1A" stroke-width="1.5"/>
+        <line x1="358" y1="130" x2="384" y2="130" stroke="#B84A1A" stroke-width="1" opacity="0.5"/>
+        <line x1="358" y1="150" x2="384" y2="150" stroke="#B84A1A" stroke-width="1" opacity="0.5"/>
+      </g>
+
+      <!-- Small floating bolts top-left -->
+      <g opacity="0.5" transform="translate(20, 20) rotate(-15, 60, 60)">
+        <polygon points="60,30 80,42 80,66 60,78 40,66 40,42" fill="none" stroke="#B84A1A" stroke-width="1.5"/>
+        <circle cx="60" cy="54" r="10" fill="#2C2C2A" stroke="#888780" stroke-width="1"/>
+        <rect x="80" y="48" width="30" height="12" fill="#444441" stroke="#666" stroke-width="1"/>
+      </g>
+
+      <!-- Small floating nut bottom-left -->
+      <g opacity="0.4" transform="translate(30, 240) rotate(20, 40, 40)">
+        <polygon points="40,18 56,27 56,45 40,54 24,45 24,27" fill="#2C2C2A" stroke="#EF9F27" stroke-width="1.5"/>
+        <circle cx="40" cy="36" r="8" fill="#1a1a18" stroke="#888780" stroke-width="1"/>
+      </g>
+
+      <!-- Grade label -->
+      <rect x="108" y="250" width="184" height="40" rx="2" fill="#B84A1A" opacity="0.15"/>
+      <rect x="108" y="250" width="184" height="40" rx="2" fill="none" stroke="#B84A1A" stroke-width="1.5"/>
+      <text x="200" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#B84A1A" letter-spacing="3" text-transform="uppercase">GRADE 8 · GRADE 5</text>
+      <text x="200" y="281" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#B84A1A" letter-spacing="3">STAINLESS · METRIC</text>
+
+      <!-- Decorative cross-hatch corner -->
+      <g opacity="0.08">
+        <line x1="310" y1="270" x2="400" y2="270" stroke="#fff" stroke-width="1"/>
+        <line x1="310" y1="285" x2="400" y2="285" stroke="#fff" stroke-width="1"/>
+        <line x1="310" y1="300" x2="400" y2="300" stroke="#fff" stroke-width="1"/>
+        <line x1="310" y1="315" x2="400" y2="315" stroke="#fff" stroke-width="1"/>
+        <line x1="310" y1="330" x2="400" y2="330" stroke="#fff" stroke-width="1"/>
+        <line x1="320" y1="265" x2="320" y2="340" stroke="#fff" stroke-width="1"/>
+        <line x1="335" y1="265" x2="335" y2="340" stroke="#fff" stroke-width="1"/>
+        <line x1="350" y1="265" x2="350" y2="340" stroke="#fff" stroke-width="1"/>
+        <line x1="365" y1="265" x2="365" y2="340" stroke="#fff" stroke-width="1"/>
+        <line x1="380" y1="265" x2="380" y2="340" stroke="#fff" stroke-width="1"/>
+        <line x1="395" y1="265" x2="395" y2="340" stroke="#fff" stroke-width="1"/>
+      </g>
+
+      <!-- Stars / rating -->
+      <text x="200" y="345" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#EF9F27">★ ★ ★ ★ ★</text>
+      <text x="200" y="362" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#888780" letter-spacing="2">5.0 RATING · BORGER TX</text>
+    </svg>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">5.0★</span>
+    <span class="stat-label">Google Rating</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Same Day</span>
+    <span class="stat-label">Delivery Available</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">829</span>
+    <span class="stat-label">N Main St, Borger TX</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Mon–Fri</span>
+    <span class="stat-label">Open Until 5 PM</span>
+  </div>
+</div>
+
+<!-- DELIVERY BANNER -->
+<div class="delivery-banner">
+  <span class="tag">New</span>
+  <p>Same-day delivery now available — call ahead to order</p>
+  <a href="tel:8062736408" class="btn-primary" style="font-size:0.8rem; padding: 10px 20px;">(806) 273-6408</a>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-eyebrow">What We Carry</div>
+  <h2 class="section-title">Industrial Fasteners<br>& Hardware</h2>
+  <p style="color: var(--steel-light); font-size: 0.95rem; max-width: 560px; line-height: 1.7; font-weight: 300;">
+    Whether you're on a jobsite, maintaining equipment, or running production — we stock the grades and finishes you need, ready to go.
+  </p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-icon">🔩</span>
+      <div class="product-name">Grade 8 Fasteners</div>
+      <p class="product-desc">High-strength SAE Grade 8 bolts, nuts, and washers for heavy-duty industrial and structural applications.</p>
+      <span class="product-tag">High Strength</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">⚙️</span>
+      <div class="product-name">Grade 5 Fasteners</div>
+      <p class="product-desc">Medium-strength Grade 5 hardware for automotive, agricultural, and general industrial use.</p>
+      <span class="product-tag">General Purpose</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🔧</span>
+      <div class="product-name">B7 All Thread</div>
+      <p class="product-desc">ASTM A193 B7 alloy steel all-thread rod, ideal for high-temperature and high-pressure environments.</p>
+      <span class="product-tag">High Temp</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">✨</span>
+      <div class="product-name">Stainless Steel</div>
+      <p class="product-desc">Corrosion-resistant stainless fasteners for outdoor, marine, food-processing, and chemical environments.</p>
+      <span class="product-tag">Corrosion Resistant</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🌐</span>
+      <div class="product-name">Metric Hardware</div>
+      <p class="product-desc">Full metric range including DIN and ISO standard bolts, nuts, and washers for imported machinery and equipment.</p>
+      <span class="product-tag">DIN / ISO</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">📦</span>
+      <div class="product-name">Specialty Items</div>
+      <p class="product-desc">Lag screws, carriage bolts, anchor bolts, and specialty hardware. Ask us — if we don't have it, we'll find it.</p>
+      <span class="product-tag">Ask Us</span>
+    </div>
+  </div>
+</section>
+
+<!-- HYDRAULIC HOSES -->
+<div class="hoses" id="hoses">
+  <div class="hoses-content">
+    <div class="section-eyebrow" style="color: var(--yellow);">Custom Fabrication</div>
+    <h2 class="section-title">Hydraulic<br>Hose Services</h2>
+    <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.7; font-weight: 300; margin-bottom: 0.5rem;">
+      We build custom hydraulic hoses on-site for oilfield, agricultural, and industrial machinery — fast and to spec.
+    </p>
+    <ul class="hoses-features">
+      <li>Custom length and fitting configurations</li>
+      <li>High-pressure and low-pressure assemblies</li>
+      <li>SAE, NPT, JIC, and metric end fittings</li>
+      <li>Same-day fabrication on most assemblies</li>
+      <li>Replacement hoses for all makes and models</li>
+    </ul>
+    <a href="tel:8062736408" class="btn-primary" style="margin-top: 2.5rem; display: inline-block;">Call for Hose Pricing</a>
+  </div>
+
+  <div class="hose-visual">
+    <svg viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" max-width="320px">
+      <!-- Hose body -->
+      <path d="M30,150 C30,80 80,40 160,40 C240,40 290,80 290,150 C290,220 240,260 160,260 C80,260 30,220 30,150" stroke="none" fill="none"/>
+
+      <!-- Hydraulic hose coil -->
+      <g opacity="0.9">
+        <!-- Outer sheath spiral -->
+        <path d="M60,150 C60,90 100,55 160,55 C220,55 260,90 260,150 C260,210 220,245 160,245 C100,245 60,210 60,150" fill="none" stroke="#444441" stroke-width="18" stroke-linecap="round"/>
+        <path d="M60,150 C60,90 100,55 160,55 C220,55 260,90 260,150 C260,210 220,245 160,245 C100,245 60,210 60,150" fill="none" stroke="#B84A1A" stroke-width="16" stroke-linecap="round" stroke-dasharray="6 6"/>
+
+        <!-- End fittings -->
+        <rect x="42" y="134" width="30" height="32" rx="3" fill="#888780"/>
+        <rect x="36" y="138" width="14" height="24" rx="2" fill="#444441" stroke="#666" stroke-width="1"/>
+        <rect x="50" y="140" width="22" height="20" rx="2" fill="#666"/>
+
+        <rect x="248" y="134" width="30" height="32" rx="3" fill="#888780"/>
+        <rect x="270" y="138" width="14" height="24" rx="2" fill="#444441" stroke="#666" stroke-width="1"/>
+        <rect x="248" y="140" width="22" height="20" rx="2" fill="#666"/>
+      </g>
+
+      <!-- Center label -->
+      <rect x="112" y="130" width="96" height="40" rx="2" fill="none" stroke="rgba(239,159,39,0.4)" stroke-width="1.5"/>
+      <text x="160" y="147" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#EF9F27" letter-spacing="2">CUSTOM</text>
+      <text x="160" y="161" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#EF9F27" letter-spacing="2">FABRICATED</text>
+
+      <!-- Pressure spec -->
+      <text x="160" y="290" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#888780" letter-spacing="2">HIGH PRESSURE RATED</text>
+    </svg>
+  </div>
+</div>
+
+<!-- INFO / HOURS / CONTACT -->
+<div class="info" id="about">
+  <div class="info-block">
+    <h3>Store Hours</h3>
+    <div class="info-row">
+      <span class="info-label">Monday</span>
+      <span class="info-value">7:30 AM – 5:00 PM</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Tuesday</span>
+      <span class="info-value">7:30 AM – 5:00 PM</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Wednesday</span>
+      <span class="info-value">7:30 AM – 5:00 PM</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Thursday</span>
+      <span class="info-value">7:30 AM – 5:00 PM</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Friday</span>
+      <span class="info-value">7:30 AM – 5:00 PM</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Saturday–Sunday</span>
+      <span class="info-value" style="color: var(--steel-light);">Closed</span>
+    </div>
+    <div class="open-badge">Open Now</div>
+  </div>
+
+  <div class="info-block">
+    <h3>Contact & Location</h3>
+    <div class="info-row">
+      <span class="info-label">Address</span>
+      <span class="info-value">829 N Main St<br>Borger, TX 79007</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Phone</span>
+      <span class="info-value"><a href="tel:8062736408">(806) 273-6408</a></span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Delivery</span>
+      <span class="info-value" style="color: #1a8a3e; font-weight: 500;">Same-day available</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Google Rating</span>
+      <span class="info-value" style="color: var(--yellow);">★★★★★ 5.0 / 5</span>
+    </div>
+    <div style="margin-top: 1.5rem;">
+      <a href="https://maps.google.com/?q=829+N+Main+St+Borger+TX+79007" target="_blank" class="btn-primary" style="font-size:0.85rem;">
+        Get Directions ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-eyebrow">Ready to Order?</div>
+  <h2 class="section-title" style="color: #fff;">We've Got What<br>You Need</h2>
+  <p class="cta-desc">From a single bolt to a full pallet order — call us, stop by, or request same-day delivery in Borger and the surrounding Panhandle area.</p>
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <a href="tel:8062736408" class="btn-primary" style="font-size: 1rem; padding: 16px 36px;">(806) 273-6408</a>
+    <a href="https://maps.google.com/?q=829+N+Main+St+Borger+TX+79007" target="_blank" class="btn-outline">829 N Main St, Borger TX</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Borger <span>Nut & Bolt</span></div>
+  <div class="footer-mid">829 N Main St · Borger, TX 79007 · Mon–Fri 7:30–5:00</div>
+  <div class="footer-phone">(806) 273-6408</div>
+</footer>
+
+</body>
+</html>
